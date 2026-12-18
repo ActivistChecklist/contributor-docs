@@ -62,6 +62,8 @@ The English source is very informal: contractions, colloquial language, second p
 
 Use gender-neutral language wherever possible. For gendered languages, follow the conventions used in progressive and activist spaces for that language (e.g., "todes" in some Spanish-speaking activist communities, or alternating gendered forms). When in doubt, prioritize clarity and natural readability over strict gender-neutral formulations.
 
+Don't use an asterisk (`*`) inside a word, as in "Aktivist*innen." Our pages are written in Markdown, where an asterisk marks italics, so two of them in one sentence turn everything between them into italic text. Use a form without an asterisk instead. In German, that's the colon (see [German-Specific Rules](#german-specific-rules)).
+
 ## US-specific legal/political context
 The site is written for US readers in a US political/legal context and US cops. 
 
@@ -81,7 +83,34 @@ Keep the following in English exactly as written:
 
 **URLs:** Do not translate any URLs. 
 
-**App navigation paths:** Keep paths like "Settings > Privacy > Screen Lock" in English unless the target OS/app has an official localization — in that case, use the official localized strings.
+**App navigation paths:** See [Menu Paths](#menu-paths).
+
+All of these names are in our Crowdin [glossary](#glossary), so Crowdin will flag them for you.
+
+## Glossary
+
+Our Crowdin project has a glossary of words that should be translated the same way everywhere. It includes the names above, activist terms like "mutual aid," and the labels people tap on in phone and app menus.
+
+**How to use it:** In the Crowdin editor, words from the glossary are underlined in the English text. Hover over one to see its translation in your language, plus a note if it only applies in one place (for example, "Signal username"). Use that translation. If it doesn't fit the sentence as written, change the grammar around it (plural, case, word order) but keep the word.
+
+**The AI uses it too.** Our first-draft translations come from an AI. Whenever a string contains a glossary term, the AI gets the term and its translation. That makes the glossary the best fix for a word the AI keeps getting wrong.
+
+**Suggest a new term** when you keep correcting the same word, or when a word has one right translation that isn't obvious. [Send us](https://activistchecklist.org/contact/) the English word, your translation, and when it applies if that matters. For example: "username → Nutzername, when talking about Signal."
+
+The glossary is for word-for-word translations. Rules about style, like which verb form or which gender-inclusive form to use, go in the language section of this guide instead. We give those to the AI as well.
+
+## Menu Paths
+
+Our guides tell readers where to tap with menu paths like **Settings** > **Privacy** > **Screen Lock**. People follow these with their phone in their hand, so each step has to match, word for word, what their screen shows.
+
+- **If the phone or app is available in your language,** use the label it actually shows in your language. Look it up on a real device or in the app's official help pages rather than translating it yourself.
+- **If it isn't,** keep the English label.
+- **Keep the formatting:** the bold, the `>` between steps, and the platform labels in italics (like *iPhone:*). Translate the platform label itself if your language uses a different word for it.
+- **Use the same translation every time** a label appears. If the English says **Settings** in ten places, all ten should match.
+
+The real labels for menus go in the glossary, with a note on which platform or app they come from. The same English label can be translated differently on iPhone and Android, or in two apps, so the note matters. For example, Android's **About phone** is **Über das Smartphone** in German.
+
+If you notice that an app's menu has changed and our English no longer matches, [let us know](https://activistchecklist.org/contact/). We'll fix the English first, then the glossary.
 
 ## Technical Terms
 
@@ -132,3 +161,29 @@ Some content is very US-specific (FOIA, NLG, specific laws and agencies). When t
 </GoodBad>
 - Choose the simplest, most natural synonym available. Avoid bureaucratic or overly formal phrasing.
 - Prefer concise, natural Spanish flow over a literal match to the English source structure.
+
+## German-Specific Rules
+
+- Use the colon for gender-inclusive forms: "Aktivist:innen," "Anwält:in," "ein:e." Don't use the asterisk. See [Gender-Inclusive Language](#gender-inclusive-language) for why.
+- Use the full imperative ending in "-e" where it's grammatical and common, rather than the short spoken form.
+- Check the [glossary](#glossary) for words we've settled on, like "Anleitung" for "guide" and "die Cops" for "the cops."
+
+<GoodBad tone="good" type="blockquote">
+"Gehe zu Freund:innen oder an einen sicheren Ort."
+</GoodBad>
+
+<GoodBad tone="bad" type="blockquote">
+"Geh zu Freund*innen oder an einen sicheren Ort."
+</GoodBad>
+
+## Keeping the Glossary Up to Date
+
+This part is for maintainers. When new menu paths are merged, run this in the [site's repository](https://github.com/ActivistChecklist/ActivistChecklist):
+
+```sh
+pnpm menu-paths:audit --new-terms
+```
+
+It lists the bold menu labels in the English source that aren't in the Crowdin glossary yet, most used first. Add each one to the glossary with a note on its platform or app, then add the real localized label for each language.
+
+Run `pnpm menu-paths:audit` with no options to check translations that already exist. For each language, it reports menu paths still in English, English labels left inside translated steps, and labels translated more than one way. `--glossary out.csv` writes every English menu label with where it's used and each language's current translations. Those translations are whatever translators wrote, so check them against the real menus before importing the file into Crowdin.
